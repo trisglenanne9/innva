@@ -1,11 +1,10 @@
-# InnVa: supplier invoices into AutoCount, read by AI and checked by people
+# InnVa: clients' invoices into AutoCount, checked by people
 
-InnVa is an internal web app I built for an accounting firm in Malaysia. Staff upload supplier invoices, receipts,
-payment slips and expense claims. The app reads each document with AI, matches the supplier, suggests the account for
-every line, and lets a reviewer check it. It then posts the document into **AutoCount Accounting 2.2**, for many
-client companies from one screen.
+InnVa is a data entry web app I built for an accounting firm in Malaysia. It reads the paperwork the firm's clients
+send in: bills from their suppliers (creditors), invoices to their customers (debtors), receipts and expense claims.
+A reviewer checks each document, and the app posts it into that client's accounting books in **AutoCount Accounting 2.2**.
 
-It has been in production since September 2026, posting into five client books.
+It has been in use since September 2026.
 
 https://github.com/user-attachments/assets/2de3ddaa-054b-499a-b9d8-c6c958d2e6c7
 
@@ -28,8 +27,8 @@ If the player doesn't load, [download the video](docs/video/innva-demo.mp4) (MP4
 
 ## The problem
 
-Bookkeepers were keying supplier invoices into AutoCount by hand, across many client companies, each with its own
-chart of accounts and supplier list. The work is repetitive, and the costly mistakes are quiet ones: an invoice keyed
+Bookkeepers were typing their clients' supplier and customer invoices into AutoCount by hand, for many client
+companies. The work is repetitive, and the costly mistakes are quiet ones: an invoice keyed
 twice, a line coded to the wrong account, a credit note posted as an invoice.
 
 InnVa reads the documents, does the matching and coding, and stops those mistakes before they reach the books.
@@ -38,10 +37,10 @@ A person still approves everything.
 ## What it does
 
 - **Upload anything.** PDFs, phone photos, ZIPs or a whole folder. In *Mixed batch* mode the app works out what each
-  document is: a supplier bill, a staff claim, a payment slip, a cash book entry or a journal.
-- **AI reads it.** OCR, then a language model pulls out the supplier, dates, numbers and line items. One PDF can hold
+  document is: a supplier bill, a customer invoice, a staff claim, a payment slip, a cash book entry or a journal.
+- **Reads each document.** OCR, then a language model pulls out the supplier or customer, dates, numbers and line items. One PDF can hold
   several invoices. PDFs that already contain text skip OCR and go to a smaller model, about 80% cheaper.
-- **Matches the supplier** against AutoCount's creditor list, allowing for typos, with guards against near-misses.
+- **Matches the supplier or customer** against the client's lists in AutoCount, allowing for typos.
   A supplier AutoCount doesn't know yet can be created as part of posting the bill.
 - **Codes every line** from a saved rule first, then from how this supplier was posted before, then by AI, and says
   which one it used. The reviewer makes the final call.

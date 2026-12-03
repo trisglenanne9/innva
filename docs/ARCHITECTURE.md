@@ -243,10 +243,10 @@ flowchart LR
 
 1. **Upload.** Staff drop files (PDFs, photos, ZIPs, or a whole folder) and choose a mode: *Mixed batch* (the app
    works out what each document is), *Invoices*, *Cash book*, *Journal* or *Bank statement*.
-2. **Read.** Each file goes through OCR, then a language model turns the text into structured JSON: supplier, dates,
+2. **Read.** Each file goes through OCR, then a language model turns the text into structured JSON: supplier or customer, dates,
    numbers, currency, line items, totals. One PDF can hold several invoices; the reader finds each one and its pages.
 3. **Confirm and file.** The reader proposes what each document is. Staff confirm or change it, then file it.
-4. **Enrich.** The supplier is matched against AutoCount's creditor list, each line gets an account
+4. **Enrich.** The supplier or customer is matched against AutoCount's lists, each line gets an account
    ([section 8](#8-coding-rules-history-then-ai)), and the duplicate check runs.
 5. **Review.** The reviewer sees the document beside what was read, fixes anything, and gets a readiness verdict
    from the server. Post stays disabled until every blocking issue is fixed: lines that don't add up to the total,
@@ -265,7 +265,7 @@ flowchart LR
 | Text-first | A PDF that already has a text layer skips OCR and goes to a smaller model. That cuts its reading cost by about 80%. |
 | Structuring | A Mistral language model in JSON mode at temperature 0. Long documents are read in overlapping page windows and merged by invoice number, so a document that crosses a window boundary is put back together. |
 | Validation | Every element is checked against a zod schema. One bad element is rejected on its own and doesn't lose the rest of the file. |
-| Supplier match | Normalised names (case, punctuation, "Sdn Bhd" variants), with Jaro-Winkler typo tolerance at 0.9 plus guards that stop near-miss names from matching. |
+| Supplier and customer match | Normalised names (case, punctuation, "Sdn Bhd" variants), with Jaro-Winkler typo tolerance at 0.9 plus guards that stop near-miss names from matching. |
 | Account coding | Rules first, then history, then Gemini with worked examples ([section 8](#8-coding-rules-history-then-ai)). If Gemini fails, the bill is still created and coded by hand. |
 | Cost | Every call's tokens and pages are logged per document. The Admin screen shows the cost by client book, by step and by document: about RM 0.10 a document. |
 

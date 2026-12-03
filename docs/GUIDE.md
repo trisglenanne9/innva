@@ -46,7 +46,7 @@ flowchart LR
 
 1. **Upload** the documents for one client book.
 2. **Confirm and file**: check what the app thinks each document is, then file it.
-3. **Review** each bill: compare the document with what was read, check the supplier and each line's account, and fix anything flagged.
+3. **Review** each invoice: compare the document with what was read, check the supplier or customer and each line's account, and fix anything flagged.
 4. **Post** when the readiness panel says *Ready to post to AutoCount*. Post one at a time, or tick several and use *Post selected*.
 5. **Posted**: each document gets AutoCount's own number (for example PI-000123) and, a few seconds later, the *Verified* mark.
 
@@ -71,14 +71,14 @@ The home screen for the chosen client book:
 
    | Mode | Use it for |
    |---|---|
-   | **Mixed batch** | A pile of different documents. The app works out each one: supplier bill, staff claim, payment slip, cash book entry or journal. |
+   | **Mixed batch** | A pile of different documents. The app works out each one: supplier bill, customer (sales) invoice, staff claim, payment slip, cash book entry or journal. |
    | **Invoices** | Supplier bills (purchases) or customer invoices (sales). |
    | **Cash book** | Payments and receipts, read into cash book drafts. |
    | **Journal** | Adjustments with no bank movement, read into journal drafts. |
    | **Bank statement** | A bank statement. The app checks that the running balance adds up. |
 
 2. **Choose files** (PDF, JPG, PNG or ZIP), or tick *Pick a folder*. A PDF can contain many invoices: the app finds each one and its pages.
-3. Click **Read N files.** Each file is read by AI. Files already uploaded before are flagged, so the same document isn't filed twice.
+3. Click **Read N files.** Each file is read by the app. Files already uploaded before are flagged, so the same document isn't filed twice.
 4. **Confirm and file.** Documents are grouped by what they are (*Supplier bills*, *Staff claims*, *Payment / support*, *Cash book drafts*, *Journal drafts*). For each one you can:
    - change what it is with the drop-down (for example from *Supplier bill* to *Staff claim*), which reads it again for that purpose;
    - preview the page with the eye button, or remove it with ×;
