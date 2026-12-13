@@ -6,11 +6,9 @@ A reviewer checks each document, and the app posts it into that client's account
 
 It has been in use since September 2026.
 
-https://github.com/user-attachments/assets/2de3ddaa-054b-499a-b9d8-c6c958d2e6c7
+[![Cover: A month of clients' paperwork, entered for you and checked by people. Click to watch the 1:29 walkthrough.](docs/images/video-cover.png)](https://trisglenanne9.github.io/innva/video.mp4)
 
-*The 90-second demo, with voiceover, a month's paperwork from upload to the books: upload a month as one ZIP ·
-supplier and customer recognised · accounts coded from history · post and verify · a payment linked to its invoice.*
-If the player doesn't load, [download the video](docs/video/innva-demo.mp4) (MP4, 6 MB).
+🎬 **[Watch the 1:29 walkthrough](https://trisglenanne9.github.io/innva/video.mp4)** (narrated, with captions): the problem, how it is built (a hosted web app, a small service beside AutoCount, safe retries, work sign-in), then a short look at it working. Every company and invoice is made up.
 
 > **About the code and the pictures.** The source is private: it was built for a client and holds their data. Every
 > picture and the video come from a copy of the app filled with **made-up companies and invoices**, with stand-ins
